@@ -1,11 +1,10 @@
-notes for me [13:38:23]  <joepferguson>	TableFlipPlugin disabled for now so Phergie won't crash on characters that plugin doesn't recognize.
-[13:39:42]  <elazar>	^ elstamey: Just give joepferguson a shout when you think you've got it fixed and we can re-enable it.
-[13:39:58]  <elazar>	Whenever you can, no rush. :)
-[13:40:38]  <elstamey>	OK!  I wish I had remembered last night when I had all that free free time :P
-[13:59:29]  <elazar>	Eh, it happens.
-[14:00:56]  <elstamey>	found this also: https://github.com/tightenco/symposium/blob/master/doc/api.md#conferences
-[14:00:57]  <Phergie>	[http://gsc.io/u/42] symposium/api.md at master · tightenco/symposium · GitHub
-[14:03:18]  <elazar>	elstamey: I'm thinking the plugin could have an adapter interface and take one or an array of multiple adapter implementations via configuration, so it would the potential to aggregate data from multiple sources.
+# References with CFP apis:
+- https://github.com/tightenco/symposium/blob/master/doc/api.md#conferences
+- https://joind.in/event/callforpapers
+
+# Notes 
+
+<elazar>	elstamey: I'm thinking the plugin could have an adapter interface and take one or an array of multiple adapter implementations via configuration, so it would have the potential to aggregate data from multiple sources.
 [14:04:13]  <elstamey>	that sounds reasonable
 [14:11:36]  <elstamey>	i'm not sure how to implement that within phergie, but I look forward to learning it
 [14:14:17]  <PSchwisow>	elstamey: an example of the pattern: https://github.com/PSchwisow/phergie-irc-plugin-react-url-shorten
@@ -15,8 +14,6 @@ notes for me [13:38:23]  <joepferguson>	TableFlipPlugin disabled for now so Pher
 [14:15:53]  <PSchwisow>	The way you do configuration on the adapters is similar to what I found on some of the other plugins for formatters and the like
 [14:16:35]  <PSchwisow>	come to think of it, the formatter pattern and the adapter pattern are actually fairly similar
 [14:16:55]  <elstamey>	:)
-[14:24:51] 	chrismeller (~chrismell@habari/cabal/chrismeller) left IRC. (Ping timeout: 255 seconds)
-[15:06:01] 	gelignite (~gelignite@mue-88-130-117-144.dsl.tropolys.de) joined the channel.
 [15:42:01]  <elazar>	elstamey: People typically want to know the conference the CfP is for, a URL to submit talks to, the closing date/time of the CfP, and sometimes the opening date, though that's more rare.
 [15:42:34]  <elstamey>	OK.  That seems reasonable
 [15:42:36]  <elazar>	So, I'd tend to suggest having a value object class that includes the first three attributes, and then have your adapters deal with arrays or some other type of collection containing instances of that value object class.
