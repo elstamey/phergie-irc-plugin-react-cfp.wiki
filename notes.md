@@ -1,6 +1,6 @@
 # References with CFP apis:
 - https://github.com/tightenco/symposium/blob/master/doc/api.md#conferences
-- https://joind.in/event/callforpapers
+- http://joindin.github.io/joindin-api/
 
 # Notes 
 
